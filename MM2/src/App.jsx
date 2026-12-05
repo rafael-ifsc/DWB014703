@@ -139,7 +139,7 @@ export default function App() {
               name="placa"
               value={veiculo.placa}
               onChange={handleChange}
-              placeholder="Ex: ABC1D23 ou ABC1234"
+              placeholder="AAA1A23 ou AAA1234"
               maxLength={8}
             />
             {erros.placa && <span className="erro">{erros.placa}</span>}
@@ -153,7 +153,7 @@ export default function App() {
               name="marca"
               value={veiculo.marca}
               onChange={handleChange}
-              placeholder="Ex: Fiat, Renault, Chevrolet"
+              placeholder="Ex: Toyota, Fiat, Volkswagen"
             />
             {erros.marca && <span className="erro">{erros.marca}</span>}
           </div>
@@ -166,12 +166,14 @@ export default function App() {
               name="modelo"
               value={veiculo.modelo}
               onChange={handleChange}
-              placeholder="Ex: Argo, Kwid, Onix"
+              placeholder="Ex: Corolla, Argo, Gol"
+
             />
             {erros.modelo && <span className="erro">{erros.modelo}</span>}
           </div>
 
-          {/* botão só fica ativo com o formulário válido e fora de um envio */}
+          {
+          }
           <button
             type="submit"
             className="btn-salvar"
