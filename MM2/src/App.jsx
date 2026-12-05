@@ -106,15 +106,16 @@ export default function App() {
 
       if (resposta.ok) {
         const jsonResposta = await resposta.json();
-        setTipoStatus('sucesso');
+        setTipoStatus('sucesso!');
         setStatusEnvio('Sucesso! Requisição POST enviada e veículo cadastrado.');
         setDadosResposta(jsonResposta);
         setVeiculo({ placa: '', marca: '', modelo: '' });
       } else {
-        setTipoStatus('falha');
+        setTipoStatus('falha!');
         setStatusEnvio('O servidor recusou o cadastro (código ' + resposta.status + ').');
       }
-    } catch {
+    } 
+    catch {
       setTipoStatus('falha');
       setStatusEnvio('Não foi possível conectar ao endpoint. Abaixo está a requisição POST montada:');
     } finally {
@@ -122,6 +123,7 @@ export default function App() {
     }
   };
   return (
+
     <div className="container-pagina">
       <header className="topo-sistema">
         <h1>Sistema Norteador - Lavação</h1>
@@ -155,6 +157,7 @@ export default function App() {
               onChange={handleChange}
               placeholder="Ex: Toyota, Fiat, Volkswagen"
             />
+
             {erros.marca && <span className="erro">{erros.marca}</span>}
           </div>
 
@@ -167,12 +170,13 @@ export default function App() {
               value={veiculo.modelo}
               onChange={handleChange}
               placeholder="Ex: Corolla, Argo, Gol"
-
             />
+
             {erros.modelo && <span className="erro">{erros.modelo}</span>}
           </div>
 
           {
+
           }
 
           <button
@@ -198,6 +202,7 @@ Content-Type: ${requisicaoPost.headers['Content-Type']}
 ${JSON.stringify(requisicaoPost.body, null, 2)}`}
                 </pre>
               </div>
+
             )}
 
             {dadosResposta && (
@@ -212,5 +217,6 @@ ${JSON.stringify(requisicaoPost.body, null, 2)}`}
         )}
       </main>
     </div>
+
   );
 }
