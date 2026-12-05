@@ -15,7 +15,7 @@ Formulário em React para cadastrar veículos no Sistema Norteador:
 
 👾 **https://dwb014703-mm2.vercel.app/**
 
-## Como rodar localmente?
+## Para rodar localmente:
 
 ```bash
 npm install
