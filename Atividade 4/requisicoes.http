@@ -1,0 +1,158 @@
+# Requisicoes da API (extensao "REST Client" do VS Code: clique em "Send Request")
+# Usuario/senha: admin / admin123
+
+@base = http://localhost:8080
+@auth = Basic admin admin123
+
+### Livros: listar (já com os 2 livros do script SQL)
+GET {{base}}/livros
+Authorization: {{auth}}
+
+### Autor: criar
+POST {{base}}/autores
+Authorization: {{auth}}
+Content-Type: application/json
+
+{
+  "nome": "Érico Veríssimo",
+  "email": "erico@exemplo.com",
+  "nacionalidade": "Brasileira"
+}
+
+### Autor: consultar por ID
+GET {{base}}/autores/3
+Authorization: {{auth}}
+
+### Autor: listar todos
+GET {{base}}/autores
+Authorization: {{auth}}
+
+### Autor: atualizar
+PUT {{base}}/autores/3
+Authorization: {{auth}}
+Content-Type: application/json
+
+{
+  "nome": "Érico Lopes Veríssimo",
+  "email": "erico.verissimo@exemplo.com",
+  "nacionalidade": "Brasileira"
+}
+
+### Editora: criar
+POST {{base}}/editoras
+Authorization: {{auth}}
+Content-Type: application/json
+
+{
+  "nome": "Editora Globo",
+  "email": "contato@globolivros.com.br",
+  "cidade": "Porto Alegre",
+  "estado": "rs"
+}
+
+### Editora: consultar por ID
+GET {{base}}/editoras/3
+Authorization: {{auth}}
+
+### Editora: listar todas
+GET {{base}}/editoras
+Authorization: {{auth}}
+
+### Editora: atualizar
+PUT {{base}}/editoras/3
+Authorization: {{auth}}
+Content-Type: application/json
+
+{
+  "nome": "Globo Livros",
+  "email": "contato@globolivros.com.br",
+  "cidade": "São Paulo",
+  "estado": "SP"
+}
+
+### Livro: criar
+POST {{base}}/livros
+Authorization: {{auth}}
+Content-Type: application/json
+
+{
+  "titulo": "O Tempo e o Vento",
+  "isbn": "978-85-250-4523-6",
+  "precoDeCusto": 50.0,
+  "margemDeLucro": 40,
+  "autorId": 3,
+  "editoraId": 3
+}
+
+### Livro: consultar por ID
+GET {{base}}/livros/3
+Authorization: {{auth}}
+
+### Livro: listar todos
+GET {{base}}/livros
+Authorization: {{auth}}
+
+### Livro: atualizar
+PUT {{base}}/livros/3
+Authorization: {{auth}}
+Content-Type: application/json
+
+{
+  "titulo": "O Tempo e o Vento - O Continente",
+  "isbn": "9788525045236",
+  "precoDeCusto": 60.0,
+  "margemDeLucro": 50,
+  "status": "ESGOTADO",
+  "autorId": 3,
+  "editoraId": 3
+}
+
+### Livro: remover
+DELETE {{base}}/livros/3
+Authorization: {{auth}}
+
+### Autor: remover
+DELETE {{base}}/autores/3
+Authorization: {{auth}}
+
+### Editora: remover
+DELETE {{base}}/editoras/3
+Authorization: {{auth}}
+
+### Erro 401: requisição sem autenticação
+GET {{base}}/livros
+
+### Erro 400: validação dos dados de entrada
+POST {{base}}/livros
+Authorization: {{auth}}
+Content-Type: application/json
+
+{
+  "titulo": "",
+  "isbn": "123",
+  "precoDeCusto": -5,
+  "margemDeLucro": 10,
+  "autorId": 1
+}
+
+### Erro 404: autor inexistente
+GET {{base}}/autores/99
+Authorization: {{auth}}
+
+### Erro 409: ISBN já cadastrado
+POST {{base}}/livros
+Authorization: {{auth}}
+Content-Type: application/json
+
+{
+  "titulo": "Dom Casmurro (cópia)",
+  "isbn": "9788535910667",
+  "precoDeCusto": 10,
+  "margemDeLucro": 10,
+  "autorId": 1,
+  "editoraId": 1
+}
+
+### Erro 409: autor com livros não pode ser removido
+DELETE {{base}}/autores/1
+Authorization: {{auth}}

@@ -1,0 +1,10 @@
+{
+  "livros": [
+    { "id": 1, "titulo": "O Tempo e o Vento", "autor": "Érico Veríssimo", "ano": 1949 },
+    { "id": 2, "titulo": "Grande Sertão: Veredas", "autor": "Guimarães Rosa", "ano": 1956 },
+    { "id": 3, "titulo": "O Tigre na Sombra", "autor": "Lya Luft", "ano": 2012 },
+    { "id": 4, "titulo": "Dom Casmurro", "autor": "Machado de Assis", "ano": 1899 },
+    { "id": 5, "titulo": "Vidas Secas", "autor": "Graciliano Ramos", "ano": 1938 },
+    { "id": 6, "titulo": "A Hora da Estrela", "autor": "Clarice Lispector", "ano": 1977 }
+  ]
+}
