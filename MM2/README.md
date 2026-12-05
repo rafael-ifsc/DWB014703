@@ -1,5 +1,7 @@
 # Sistema Norteador – Cadastro de Veículos (React)
 
+[![Deploy no Vercel](https://img.shields.io/badge/Vercel-deploy-black?logo=vercel)](https://dwb014703-mm2.vercel.app/)
+
 Mão na Massa 2 – Desenvolvimento Web III.
 
 Formulário em React para cadastrar veículos no Sistema Norteador:
@@ -9,11 +11,12 @@ Formulário em React para cadastrar veículos no Sistema Norteador:
 - **useEffect**: observa os dados e os erros e habilita o botão **Salvar** só quando tudo está válido.
 - **POST**: ao salvar, monta e exibe na tela a requisição `POST` completa (método, URL, `Content-Type` e corpo JSON), envia os dados para um endpoint REST (`https://jsonplaceholder.typicode.com/posts`, que simula o backend) e mostra a resposta do servidor.
 
-## Como rodar?
+## 👾 Acesse online
+
+👾 **https://dwb014703-mm2.vercel.app/**
+
+## Como rodar localmente?
 
 ```bash
 npm install
 npm run dev
-```
-
-Abra o endereço mostrado no terminal ou http://localhost:5173

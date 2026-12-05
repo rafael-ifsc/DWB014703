@@ -153,7 +153,7 @@ export default function App() {
               name="marca"
               value={veiculo.marca}
               onChange={handleChange}
-              placeholder="Ex: Toyota, Fiat, Volkswagen"
+              placeholder="Ex: Toyota, Fiat, Volkswagen, ..."
             />
             {erros.marca && <span className="erro">{erros.marca}</span>}
           </div>
@@ -166,7 +166,7 @@ export default function App() {
               name="modelo"
               value={veiculo.modelo}
               onChange={handleChange}
-              placeholder="Ex: Corolla, Argo, Gol"
+              placeholder="Ex: Corolla, Argo, Gol, ..."
 
             />
             {erros.modelo && <span className="erro">{erros.modelo}</span>}
