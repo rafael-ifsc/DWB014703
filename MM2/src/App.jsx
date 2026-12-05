@@ -128,7 +128,7 @@ export default function App() {
       </header>
 
       <main className="caixa-formulario">
-        <h2>Cadastro de Veículos (React)</h2>
+        <h2>Cadastro de Veículos</h2>
 
         <form onSubmit={handleSubmit} noValidate>
           <div className="campo">
